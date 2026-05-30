@@ -1,0 +1,44 @@
+/* App UI */
+"loading"                = "Wird geladen…";
+"app_name"               = "I don't like Cookies";
+
+/* Disabled screen */
+"disabled_title"         = "I don't like Cookies";
+"disabled_subtitle"      = "Aktiviere die Erweiterung in Safari um loszulegen.";
+"btn_enable_safari"      = "In Safari aktivieren →";
+
+/* None / Offer screen */
+"feature_1"              = "Cookie-Banner automatisch ablehnen";
+"feature_2"              = "OneTrust, Cookiebot, Usercentrics & mehr";
+"feature_3"              = "90 Tracker werden blockiert";
+"feature_4"              = "Läuft still im Hintergrund";
+"price_trial"            = "✦ 14 Tage kostenlos testen";
+"price_sub"              = "Danach jährlich · jederzeit kündbar";
+"btn_start_trial"        = "14 Tage gratis starten →";
+"btn_restore"            = "Abo wiederherstellen";
+"legal_text"             = "Nach der kostenlosen Testphase wird das Abo automatisch verlängert. Kündigung jederzeit in den Mac-Systemeinstellungen unter Apple-ID → Abonnements.";
+
+/* Trial screen */
+"trial_badge"            = "Testphase aktiv";
+"trial_title"            = "I don't like Cookies";
+"trial_subtitle"         = "Du testest die App kostenlos. Cookie-Banner werden automatisch abgelehnt.";
+
+/* Active screen */
+"active_title"           = "Abo aktiv";
+"active_subtitle"        = "Danke! Cookie-Banner werden automatisch abgelehnt. Das Abo verlängert sich jährlich für 1,99 €.";
+"active_legal"           = "Abo verwalten: Systemeinstellungen → Apple-ID → Abonnements";
+
+/* Expired screen */
+"expired_title"          = "Abo abgelaufen";
+"expired_subtitle"       = "Verlängere dein Abo um Cookie-Banner weiter automatisch abzulehnen.";
+"btn_renew"              = "Abo erneuern – 1,99 €/Jahr";
+
+/* Alerts */
+"alert_not_found_title"  = "Produkt nicht gefunden";
+"alert_not_found_info"   = "Bitte prüfe deine Internetverbindung.";
+"alert_pending_title"    = "Ausstehend";
+"alert_pending_info"     = "Dein Kauf wird gerade verarbeitet.";
+"alert_error_title"      = "Fehler beim Kauf";
+"alert_restore_title"    = "Fehler";
+"alert_no_restore_title" = "Kein Kauf gefunden";
+"alert_no_restore_info"  = "Es wurde kein früherer Kauf für diesen Account gefunden.";

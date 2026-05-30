@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "I don't like Cookies",
+  "version": "1.0.0",
+  "description": "Automatically rejects non-essential cookies on every website.",
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "tracker_block",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+
+  "icons": {
+    "48":  "icons/icon-48.png",
+    "96":  "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  }
+}

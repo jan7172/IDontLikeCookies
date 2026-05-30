@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --accent:#34C759;--accent-dim:rgba(52,199,89,0.12);
+    --red:#FF3B30;--blue:#007AFF;--blue-dim:rgba(0,122,255,0.1);
+    --bg:#1c1c1e;--bg2:#2c2c2e;--border:rgba(255,255,255,0.1);
+    --text:#f5f5f7;--muted:#8e8e93;--dim:#48484a;
+  }
+  @media(prefers-color-scheme:light){
+    :root{--bg:#f2f2f7;--bg2:#fff;--border:rgba(0,0,0,0.08);--text:#1c1c1e;--muted:#6c6c70;--dim:#aeaeb2;--blue-dim:rgba(0,122,255,0.08)}
+  }
+  body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;min-height:100vh;-webkit-font-smoothing:antialiased}
+  .card{background:var(--bg2);border-radius:16px;padding:36px 32px;width:380px;text-align:center;border:1px solid var(--border)}
+  .icon{width:72px;height:72px;margin:0 auto 20px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:36px}
+  .icon-blue{background:var(--blue-dim)}.icon-green{background:var(--accent-dim)}.icon-red{background:rgba(255,59,48,0.12)}
+  h1{font-size:20px;font-weight:600;letter-spacing:-0.3px;margin-bottom:8px}
+  .subtitle{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:24px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(52,199,89,0.25);padding:5px 14px;border-radius:100px;margin-bottom:20px}
+  .badge::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s ease infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+  .price-box{background:var(--blue-dim);border:1px solid rgba(0,122,255,0.2);border-radius:12px;padding:14px 20px;margin-bottom:20px;text-align:left}
+  .price-main{font-size:22px;font-weight:600;color:var(--blue)}
+  .price-sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .price-trial{font-size:12px;font-weight:500;color:var(--accent);margin-top:4px}
+  hr{border:none;border-top:1px solid var(--border);margin:20px 0}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:500;font-family:-apple-system,sans-serif;cursor:pointer;border:none;transition:opacity 0.15s,transform 0.1s;margin-bottom:8px}
+  .btn:hover{opacity:0.85}.btn:active{transform:scale(0.98)}
+  .btn-blue{background:var(--blue);color:#fff}
+  .btn-green{background:var(--accent);color:#fff}
+  .btn-link{background:transparent;color:var(--muted);font-size:12px;padding:6px;margin-bottom:0}
+  .legal{font-size:10px;color:var(--dim);margin-top:12px;line-height:1.5}
+  .screen{display:none}.screen.active{display:block}
+  .checkmark{color:var(--accent);margin-right:6px}
+  .features{text-align:left;margin-bottom:20px}
+  .features li{list-style:none;font-size:13px;color:var(--muted);padding:4px 0}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div id="s-loading" class="screen active">
+    <div class="icon icon-blue">⏳</div>
+    <h1 id="t-app-name">I don't like Cookies</h1>
+    <p class="subtitle" id="t-loading"></p>
+  </div>
+
+  <div id="s-disabled" class="screen">
+    <div class="icon icon-blue">🛡️</div>
+    <h1 id="t-disabled-title"></h1>
+    <p class="subtitle" id="t-disabled-subtitle"></p>
+    <hr>
+    <button class="btn btn-green" onclick="openPrefs()" id="t-btn-enable"></button>
+  </div>
+
+  <div id="s-none" class="screen">
+    <div class="icon icon-blue">🍪</div>
+    <h1 id="t-app-name2">I don't like Cookies</h1>
+    <ul class="features">
+      <li><span class="checkmark">✓</span><span id="t-f1"></span></li>
+      <li><span class="checkmark">✓</span><span id="t-f2"></span></li>
+      <li><span class="checkmark">✓</span><span id="t-f3"></span></li>
+      <li><span class="checkmark">✓</span><span id="t-f4"></span></li>
+    </ul>
+    <div class="price-box">
+      <div class="price-main" id="price-main">1,99 €/Jahr</div>
+      <div class="price-trial" id="t-price-trial"></div>
+      <div class="price-sub" id="t-price-sub"></div>
+    </div>
+    <button class="btn btn-blue" id="t-btn-trial" onclick="doSubscribe()"></button>
+    <button class="btn btn-link" id="t-btn-restore" onclick="doRestore()"></button>
+    <p class="legal" id="t-legal"></p>
+  </div>
+
+  <div id="s-trial" class="screen">
+    <div class="icon icon-green">🍪</div>
+    <div class="badge" id="t-trial-badge"></div>
+    <h1 id="t-trial-title"></h1>
+    <p class="subtitle" id="t-trial-subtitle"></p>
+    <hr>
+    <button class="btn btn-green" onclick="openPrefs()" id="t-btn-enable2"></button>
+    <button class="btn btn-link" id="t-btn-restore2" onclick="doRestore()"></button>
+  </div>
+
+  <div id="s-active" class="screen">
+    <div class="icon icon-green">✅</div>
+    <h1 id="t-active-title"></h1>
+    <p class="subtitle" id="t-active-subtitle"></p>
+    <hr>
+    <button class="btn btn-green" onclick="openPrefs()" id="t-btn-enable3"></button>
+    <p class="legal" id="t-active-legal"></p>
+  </div>
+
+  <div id="s-expired" class="screen">
+    <div class="icon icon-red">🔒</div>
+    <h1 id="t-expired-title"></h1>
+    <p class="subtitle" id="t-expired-subtitle"></p>
+    <hr>
+    <button class="btn btn-blue" id="t-btn-renew" onclick="doSubscribe()"></button>
+    <button class="btn btn-link" id="t-btn-restore3" onclick="doRestore()"></button>
+    <p class="legal" id="t-legal2"></p>
+  </div>
+
+</div>
+<script>
+// ── Translations
+const translations = {
+  de: {
+    loading:             "Wird geladen…",
+    disabled_title:      "I don't like Cookies",
+    disabled_subtitle:   "Aktiviere die Erweiterung in Safari um loszulegen.",
+    btn_enable_safari:   "In Safari aktivieren →",
+    feature_1:           "Cookie-Banner automatisch ablehnen",
+    feature_2:           "OneTrust, Cookiebot, Usercentrics & mehr",
+    feature_3:           "90 Tracker werden blockiert",
+    feature_4:           "Läuft still im Hintergrund",
+    price_trial:         "✦ 14 Tage kostenlos testen",
+    price_sub:           "Danach jährlich · jederzeit kündbar",
+    btn_start_trial:     "14 Tage gratis starten →",
+    btn_restore:         "Abo wiederherstellen",
+    legal_text:          "Nach der kostenlosen Testphase wird das Abo automatisch verlängert. Kündigung jederzeit in den Mac-Systemeinstellungen unter Apple-ID → Abonnements.",
+    trial_badge:         "Testphase aktiv",
+    trial_title:         "I don't like Cookies",
+    trial_subtitle:      "Du testest die App kostenlos. Cookie-Banner werden automatisch abgelehnt.",
+    active_title:        "Abo aktiv",
+    active_subtitle:     "Danke! Cookie-Banner werden automatisch abgelehnt. Das Abo verlängert sich jährlich für 1,99 €.",
+    active_legal:        "Abo verwalten: Systemeinstellungen → Apple-ID → Abonnements",
+    expired_title:       "Abo abgelaufen",
+    expired_subtitle:    "Verlängere dein Abo um Cookie-Banner weiter automatisch abzulehnen.",
+    btn_renew:           "Abo erneuern – 1,99 €/Jahr",
+  },
+  en: {
+    loading:             "Loading…",
+    disabled_title:      "I don't like Cookies",
+    disabled_subtitle:   "Enable the extension in Safari to get started.",
+    btn_enable_safari:   "Enable in Safari →",
+    feature_1:           "Automatically reject cookie banners",
+    feature_2:           "OneTrust, Cookiebot, Usercentrics & more",
+    feature_3:           "90 trackers blocked",
+    feature_4:           "Runs silently in the background",
+    price_trial:         "✦ 14-day free trial",
+    price_sub:           "Then yearly · cancel anytime",
+    btn_start_trial:     "Start 14-day free trial →",
+    btn_restore:         "Restore subscription",
+    legal_text:          "After the free trial, the subscription renews automatically. Cancel anytime in System Settings under Apple ID → Subscriptions.",
+    trial_badge:         "Trial active",
+    trial_title:         "I don't like Cookies",
+    trial_subtitle:      "You're trying the app for free. Cookie banners are rejected automatically.",
+    active_title:        "Subscription active",
+    active_subtitle:     "Thank you! Cookie banners are rejected automatically. Your subscription renews yearly for €1.99.",
+    active_legal:        "Manage subscription: System Settings → Apple ID → Subscriptions",
+    expired_title:       "Subscription expired",
+    expired_subtitle:    "Renew your subscription to keep rejecting cookie banners automatically.",
+    btn_renew:           "Renew – €1.99/year",
+  }
+};
+
+// ── Detect language
+// navigator.language returns e.g. "de-DE", "de-AT", "de-CH", "en-US"
+function getLang() {
+  const lang = (navigator.language || navigator.languages?.[0] || 'en').toLowerCase();
+  if (lang.startsWith('de')) return 'de';
+  return 'en';
+}
+
+const t = translations[getLang()];
+
+// ── Apply all strings
+function applyTranslations() {
+  document.getElementById('t-loading').textContent           = t.loading;
+  document.getElementById('t-disabled-title').textContent    = t.disabled_title;
+  document.getElementById('t-disabled-subtitle').textContent = t.disabled_subtitle;
+  document.getElementById('t-btn-enable').textContent        = t.btn_enable_safari;
+  document.getElementById('t-f1').textContent                = t.feature_1;
+  document.getElementById('t-f2').textContent                = t.feature_2;
+  document.getElementById('t-f3').textContent                = t.feature_3;
+  document.getElementById('t-f4').textContent                = t.feature_4;
+  document.getElementById('t-price-trial').textContent       = t.price_trial;
+  document.getElementById('t-price-sub').textContent         = t.price_sub;
+  document.getElementById('t-btn-trial').textContent         = t.btn_start_trial;
+  document.getElementById('t-btn-restore').textContent       = t.btn_restore;
+  document.getElementById('t-legal').textContent             = t.legal_text;
+  document.getElementById('t-trial-badge').textContent       = t.trial_badge;
+  document.getElementById('t-trial-title').textContent       = t.trial_title;
+  document.getElementById('t-trial-subtitle').textContent    = t.trial_subtitle;
+  document.getElementById('t-btn-enable2').textContent       = t.btn_enable_safari;
+  document.getElementById('t-btn-restore2').textContent      = t.btn_restore;
+  document.getElementById('t-active-title').textContent      = t.active_title;
+  document.getElementById('t-active-subtitle').textContent   = t.active_subtitle;
+  document.getElementById('t-btn-enable3').textContent       = t.btn_enable_safari;
+  document.getElementById('t-active-legal').textContent      = t.active_legal;
+  document.getElementById('t-expired-title').textContent     = t.expired_title;
+  document.getElementById('t-expired-subtitle').textContent  = t.expired_subtitle;
+  document.getElementById('t-btn-renew').textContent         = t.btn_renew;
+  document.getElementById('t-btn-restore3').textContent      = t.btn_restore;
+  document.getElementById('t-legal2').textContent            = t.legal_text;
+}
+
+applyTranslations();
+
+// ── Screen logic
+function setScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function show(status, enabled) {
+  if (status === 'active')  return setScreen('s-active');
+  if (status === 'trial')   return setScreen('s-trial');
+  if (status === 'expired') return setScreen('s-expired');
+  if (!enabled)             return setScreen('s-disabled');
+  setScreen('s-none');
+}
+
+function updateProduct(price, trialText) {
+  const lang = getLang();
+  document.getElementById('price-main').textContent =
+    lang === 'de' ? price + '/Jahr' : price + '/year';
+  document.getElementById('t-btn-trial').textContent =
+    lang === 'de' ? '14 Tage gratis starten →' : 'Start 14-day free trial →';
+  document.getElementById('t-btn-renew').textContent =
+    lang === 'de' ? 'Abo erneuern – ' + price + '/Jahr' : 'Renew – ' + price + '/year';
+}
+
+function openPrefs()   { window.webkit.messageHandlers.controller.postMessage('open-preferences'); }
+function doSubscribe() { window.webkit.messageHandlers.controller.postMessage('subscribe'); }
+function doRestore()   { window.webkit.messageHandlers.controller.postMessage('restore'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/* App UI */
+"loading"                = "Loading…";
+"app_name"               = "I don't like Cookies";
+
+/* Disabled screen */
+"disabled_title"         = "I don't like Cookies";
+"disabled_subtitle"      = "Enable the extension in Safari to get started.";
+"btn_enable_safari"      = "Enable in Safari →";
+
+/* None / Offer screen */
+"feature_1"              = "Automatically reject cookie banners";
+"feature_2"              = "OneTrust, Cookiebot, Usercentrics & more";
+"feature_3"              = "90 trackers blocked";
+"feature_4"              = "Runs silently in the background";
+"price_trial"            = "✦ 14-day free trial";
+"price_sub"              = "Then yearly · cancel anytime";
+"btn_start_trial"        = "Start 14-day free trial →";
+"btn_restore"            = "Restore subscription";
+"legal_text"             = "After the free trial, the subscription renews automatically. Cancel anytime in System Settings under Apple ID → Subscriptions.";
+
+/* Trial screen */
+"trial_badge"            = "Trial active";
+"trial_title"            = "I don't like Cookies";
+"trial_subtitle"         = "You're trying the app for free. Cookie banners are rejected automatically.";
+
+/* Active screen */
+"active_title"           = "Subscription active";
+"active_subtitle"        = "Thank you! Cookie banners are rejected automatically. Your subscription renews yearly for €1.99.";
+"active_legal"           = "Manage subscription: System Settings → Apple ID → Subscriptions";
+
+/* Expired screen */
+"expired_title"          = "Subscription expired";
+"expired_subtitle"       = "Renew your subscription to keep rejecting cookie banners automatically.";
+"btn_renew"              = "Renew – €1.99/year";
+
+/* Alerts */
+"alert_not_found_title"  = "Product not found";
+"alert_not_found_info"   = "Please check your internet connection.";
+"alert_pending_title"    = "Pending";
+"alert_pending_info"     = "Your purchase is being processed.";
+"alert_error_title"      = "Purchase failed";
+"alert_restore_title"    = "Error";
+"alert_no_restore_title" = "No purchase found";
+"alert_no_restore_info"  = "No previous purchase was found for this account.";
